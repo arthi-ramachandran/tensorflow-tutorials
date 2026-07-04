@@ -13,7 +13,9 @@ To recreate it from scratch:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install tensorflow
+pip install tensorflow matplotlib ipykernel
+# register the kernel used by the notebooks:
+python -m ipykernel install --user --name tf-tutorials --display-name "Python (tf-tutorials)"
 ```
 
 ## Running a tutorial
@@ -34,14 +36,20 @@ python 01_beginner_quickstart.py
 ```
 
 ### As a notebook
-Open the `.ipynb` in VS Code or JupyterLab and select the **Python (tf-tutorials)**
-kernel (registered via `ipykernel`). The notebook sets the SSL cert env vars in
-its first code cell, so no extra setup is needed.
+The notebook sets the SSL cert env vars in its first code cell, so no extra
+setup is needed — just select the right kernel.
 
-```bash
-source .venv/bin/activate
-jupyter lab            # then open 01_beginner_quickstart.ipynb
-```
+- **VS Code:** open `01_beginner_quickstart.ipynb`, then pick the
+  **Python (tf-tutorials)** kernel in the top-right kernel picker. No venv
+  activation needed.
+- **JupyterLab:** the venv doesn't include JupyterLab; install it first, then
+  launch and select the **Python (tf-tutorials)** kernel:
+
+  ```bash
+  source .venv/bin/activate
+  pip install jupyterlab
+  jupyter lab            # then open 01_beginner_quickstart.ipynb
+  ```
 
 ## Tutorials
 
